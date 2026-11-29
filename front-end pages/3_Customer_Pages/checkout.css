@@ -1,0 +1,215 @@
+body {
+    background: var(--back);
+    color: var(--card-text);
+    font-family: Arial, sans-serif;
+}
+
+.checkout {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.checkout h1 {
+    text-align: left;
+    margin-bottom: 30px;
+    color: var(--bn);
+    font-size: 50px;
+}
+
+/* Main Layout */
+
+.check-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* Cards */
+
+.customer-info,
+.summery {
+    background: var(--card-bg);
+    color: var(--card-text);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* Section Titles */
+
+.customer-info h2,
+.summery h2 {
+    color: var(--bn);
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.customer-info h2:not(:first-child) {
+    margin-top: 30px;
+}
+
+/* Labels */
+
+.customer-info label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 7px;
+    color: var(--card-text);
+}
+
+/* Input Fields */
+
+.customer-info input:not([type="radio"]) {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #e5caca;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    color: var(--bn);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.customer-info input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(231, 111, 81, 0.12);
+}
+
+/* Payment Method */
+
+.customer-info .payment {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+.payment input {
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* Order Summary */
+
+.summery {
+    position: sticky;
+    top: 20px;
+}
+
+#order-items {
+    margin: 20px 0;
+}
+
+.book {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.summery hr {
+    border: none;
+    border-top: 1px solid #E8EDF5;
+    margin: 20px 0;
+}
+
+.summery-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.summery-total {
+    font-size: 18px;
+    font-weight: bold;
+    padding-top: 15px;
+    border-top: 1px solid #E8EDF5;
+}
+
+/* Place Order Button */
+
+.summery button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.summery button:hover {
+    background: var(--primary-hover);
+}
+/* Promo Code Section */
+
+.promo-section {
+    margin: 20px 0;
+}
+
+.promo-section label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.promo-input {
+    display: flex;
+    gap: 8px;
+}
+
+.promo-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid #e5caca;
+    border-radius: 7px;
+    outline: none;
+}
+
+.promo-input button {
+    width: auto;
+    padding: 11px 18px;
+    margin: 0;
+}
+
+#promo-message {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.footer p {
+   margin: 0;
+   color: var(--bn);
+}
+
+/* Responsive */
+
+@media (max-width: 750px) {
+
+    .check-info {
+        grid-template-columns: 1fr;
+    }
+
+    .summery {
+        position: static;
+    }
+
+    .checkout {
+        width: 95%;
+        margin: 25px auto;
+    }
+
+}

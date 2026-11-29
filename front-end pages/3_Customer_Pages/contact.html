@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bik Book - Cart</title>
+    <link rel="stylesheet" href="booklist.css">
+    <link rel="stylesheet" href="contact-style.css">
+    <link rel="stylesheet" href="theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<script id="theme-boot">if(localStorage.getItem("userTheme")==="on"){document.body.classList.add("dark");}</script>
+<header>
+    <nav class="navbar">
+        <div class="logo">Bik Book</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="profile.html">Profile</a>
+            <a href="category.html">Category</a>
+            <a href="checkout.html">Checkout</a>
+            <a href="wishlist.html">My Wishlist</a>
+            <a href="cart.html">Cart <span id="cart-nav-count" class="cart-count">0</span></a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+            <svg class="sun-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            </svg>
+            <svg class="moon-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+    </nav>
+</header>
+
+    <div class="container">
+        <div class="contact-info">
+            <p><strong>Contact us on Email:</strong> library_support@gmail.com</p>
+            <p><strong>Phone Number:</strong> +20 100 000 0000</p>
+        </div>
+
+        <div class="contact-box">
+            <h2>Send us a Message</h2>
+            <form id="contactForm">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="username@gmail.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Subject</label>
+                    <input type="text" id="subject" placeholder="Inquiry / Suggestion / Complaint" required>
+                </div>
+                <div class="input-group">
+                    <label>Message</label>
+                    <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+                <button type="submit" class="send-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 Library Project
+    </footer>
+
+    <script src="contact-script.js"></script>
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            var status = document.body.classList.contains('dark') ? 'on' : 'off';
+            localStorage.setItem('userTheme', status);
+        }
+
+        window.onload = function () {
+            if (localStorage.getItem('userTheme') === 'on') {
+                document.body.classList.add('dark');
+            }
+
+            const savedBooks = JSON.parse(localStorage.getItem('myFavorites')) || [];
+            const grids = document.querySelectorAll('.books-grid');
+
+            grids.forEach(grid => grid.innerHTML = '');
+
+            if (savedBooks.length === 0) {
+                grids.forEach(grid => {
+                    grid.innerHTML = '<p style="color:var(--muted); font-style:italic;">No books added to this rating yet.</p>';
+                });
+            } else {
+                savedBooks.forEach(book => {
+                    const targetGrid = document.querySelector(`#group-${book.rating} .books-grid`);
+                    if (targetGrid) {
+                        if (targetGrid.querySelector('p')) targetGrid.innerHTML = '';
+                        const card = document.createElement('div');
+                        card.className = 'book-card';
+                        card.innerHTML = `<span>${book.title}</span>`;
+                        targetGrid.appendChild(card);
+                    }
+                });
+            }
+        };
+    </script>
+    <script src="cart.js"></script>
+</body>
+</html>

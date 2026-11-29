@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Fair</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme.css">
+</head>
+
+<body>
+<script id="theme-boot">if(localStorage.getItem("userTheme")==="on"){document.body.classList.add("dark");}</script>
+<header class="header">
+
+  <div class="left">
+    <a href="login.html" class="btn login">Login</a>
+    <a href="register.html" class="btn register">Register</a>
+    <a href="../4_Admin_Pages/AdminDashboard.html">Admin</a>
+    
+  </div>
+
+  <div class="center">
+    <h1 class="logo">BikBook</h1>
+  </div>
+
+<button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+            <svg class="sun-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            </svg>
+            <svg class="moon-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+</header>
+
+<section class="hero-split">
+    
+    <div class="hero-text">
+        <h1>Welcome to BikBook</h1>
+        <p> Books don't just tell stories - they quiet the noise in your mind.
+             It helps us grow, learn, and imagine beyond limits.
+        </p>
+    </div>
+    <img src="books4.jpeg" class="hero-img">
+</section>
+
+<section class="books">
+
+    <div class="card">
+        <img src="books5.png">
+        <h3>A World of Stories</h3>
+        <p> A bookshelf is more than just a collection of books; it is a gateway to countless worlds and ideas. Each book holds a story, a lesson, or an adventure waiting to be explored. Together, they represent knowledge, imagination, and endless possibilities that continue to grow every time a reader opens a new page.
+        Dive into a world of imagination where every book opens a new journey.</p>
+    </div>
+
+    <div class="card">
+        <img src="books6.jpeg">
+        <h3>Books for Every Reader</h3>
+        <p>Explore thousands of books across different genres and discover your next favorite read.</p>
+    </div>
+
+    <div class="card">
+        <img src="books7.jpeg">
+        <h3>Imagination Begins with a Book</h3>
+        <p>A child holding a book is holding a universe full of imagination.
+          Every page creates new ideas, dreams, and possibilities.
+          Reading helps the mind grow beyond what we can see</p>
+    </div>
+
+    <div class="card">
+        <img src="books8.jpeg">
+        <h3>The World of Books Comes Alive</h3>
+        <p>Every corner of the Book Fair is filled with stories waiting to be discovered. People from everywhere come together to share the love of reading. It’s not just an event, it’s a celebration of knowledge..</p>
+    </div>
+
+</section>
+
+<script src="main.js"></script>
+
+<section class="video-section">
+    <h2> Watch the Experience !!</h2>
+    <p> Watch how reading bring people together and creat unforgettable moments.</p>
+    <div class="video-container">
+        <video controls>
+            <source src="video.mp4.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© 2026 Library projct</p>
+</footer>
+<script src="cart.js"></script>
+</body>
+</html>

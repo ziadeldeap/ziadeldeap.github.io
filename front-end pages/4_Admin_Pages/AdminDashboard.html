@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard · Bik Book</title>
+  <link rel="stylesheet" href="../2_UI_Assets_Global/global.css">
+  <link rel="stylesheet" href="../2_UI_Assets_Global/theme.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../store.js" defer></script>
+  <script src="../../folder%202/checkout.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <svg class="symbol-sheet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-books" viewBox="0 0 24 24"><rect x="3" y="4" width="4" height="16" rx="1"/><path d="M10 4v16m3-14 3.5-.9 3.7 14.3-3.5.9zM4 8h2"/></symbol>
+    <symbol id="icon-categories" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+    <symbol id="icon-orders" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.5-1.7L14 21l-2-1.7L9.5 21 7 19.3 5 21zM8 8h8m-8 4h8m-8 4h4"/></symbol>
+    <symbol id="icon-reports" viewBox="0 0 24 24"><path d="M3 3v17h18M7 16v-4m5 4V7m5 9v-6"/></symbol>
+    <symbol id="icon-stock" viewBox="0 0 24 24"><path d="m3 7 9-4.5L21 7v10l-9 4.5L3 17zM3 7l9 4.5L21 7m-9 4.5v10M7.5 4.8l9 4.4"/></symbol>
+    <symbol id="icon-sales" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5.5 12h.5m12 0h.5"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-promo" viewBox="0 0 24 24"><path d="M3 4h9l9 9-8 8-10-10z"/><circle cx="7.5" cy="8" r="1"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="masthead-inner wrap">
+      <div class="brand">
+        <span class="wordmark">Bik Book</span>
+        <span class="area-name">Administration</span>
+      </div>
+      <a class="store-link" href="../3_Customer_Pages/index.html">Go to Store</a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+
+            <svg class="sun-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+            </svg>
+
+            <svg class="moon-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+
+        </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero"><h1>Admin dashboard</h1></div>
+    <section class="metrics" aria-label="Store overview">
+      <div class="metric metric-books"><span class="metric-icon"><svg class="glyph" aria-hidden="true"><use href="#icon-books"></use></svg></span><span class="metric-label">Catalog titles</span><strong id="metric-books">—</strong></div>
+      <div class="metric metric-stock"><span class="metric-icon"><svg class="glyph" aria-hidden="true"><use href="#icon-stock"></use></svg></span><span class="metric-label">Copies in stock</span><strong id="metric-stock">—</strong></div>
+      <button id="open-orders" type="button" class="metric metric-orders metric-link" title="Show open orders"><span class="metric-icon"><svg class="glyph" aria-hidden="true"><use href="#icon-orders"></use></svg></span><span class="metric-label">Open orders</span><strong id="metric-open">—</strong></button>
+      <button id="delivered-sales" type="button" class="metric metric-sales metric-link" title="Show sales report"><span class="metric-icon"><svg class="glyph" aria-hidden="true"><use href="#icon-sales"></use></svg></span><span class="metric-label">Delivered sales</span><strong id="metric-sales">—</strong></button>
+    </section>
+
+    <div class="tabbar" role="tablist" aria-label="Administration">
+      <button id="tab-books" type="button" role="tab" aria-controls="books" aria-selected="true"><svg class="glyph" aria-hidden="true"><use href="#icon-books"></use></svg>Books</button>
+      <button id="tab-categories" type="button" role="tab" aria-controls="categories" aria-selected="false" tabindex="-1"><svg class="glyph" aria-hidden="true"><use href="#icon-categories"></use></svg>Categories</button>
+      <button id="tab-orders" type="button" role="tab" aria-controls="orders" aria-selected="false" tabindex="-1"><svg class="glyph" aria-hidden="true"><use href="#icon-orders"></use></svg>Orders</button>
+      <button id="tab-reports" type="button" role="tab" aria-controls="reports" aria-selected="false" tabindex="-1"><svg class="glyph" aria-hidden="true"><use href="#icon-reports"></use></svg>Reports</button>
+      <button id="tab-promos" type="button" role="tab" aria-controls="promos" aria-selected="false" tabindex="-1"><svg class="glyph" aria-hidden="true"><use href="#icon-promo"></use></svg>Promo Codes</button>
+    </div>
+
+    <div class="panel">
+      <section id="books" role="tabpanel" aria-labelledby="tab-books" tabindex="0">
+        <div class="section-head"><h2>Book catalog</h2><button id="add-book" type="button" class="primary"><svg class="glyph" aria-hidden="true"><use href="#icon-plus"></use></svg>Add book</button></div>
+        <div class="toolbar">
+          <div class="search-field"><svg class="glyph" aria-hidden="true"><use href="#icon-search"></use></svg><input id="book-search" type="search" placeholder="Search title or author" aria-label="Search books by title or author"></div>
+          <select id="book-filter" aria-label="Filter books by category"></select>
+        </div>
+        <div class="table-wrap"><table aria-label="Books"><thead><tr><th>Book / Author</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="book-rows"></tbody></table></div>
+        <p id="book-count" class="result-count"></p>
+      </section>
+
+      <section id="categories" role="tabpanel" aria-labelledby="tab-categories" tabindex="0" hidden>
+        <div class="section-head"><h2>Categories</h2><button id="add-category" type="button" class="primary"><svg class="glyph" aria-hidden="true"><use href="#icon-plus"></use></svg>Add category</button></div>
+        <div class="category-toolbar">
+          <div class="search-field">
+            <svg class="glyph" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <input id="category-search" type="search" placeholder="Search categories" aria-label="Search categories by name">
+          </div>
+          <span id="category-results" class="result-count" role="status"></span>
+        </div>
+        <ul id="category-rows" class="category-grid" aria-label="Book categories"></ul>
+      </section>
+
+      <section id="orders" role="tabpanel" aria-labelledby="tab-orders" tabindex="0" hidden>
+        <div class="section-head"><h2>Customer orders</h2></div>
+        <div class="toolbar">
+          <div class="search-field"><svg class="glyph" aria-hidden="true"><use href="#icon-search"></use></svg><input id="order-search" type="search" placeholder="Search order or customer" aria-label="Search orders by number or customer"></div>
+          <select id="order-filter" aria-label="Filter orders by status"></select>
+        </div>
+        <div class="table-wrap"><table aria-label="Orders"><thead><tr><th>Order / Date</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Details</th></tr></thead><tbody id="order-rows"></tbody></table></div>
+        <p id="order-count" class="result-count"></p>
+      </section>
+
+      <section id="reports" role="tabpanel" aria-labelledby="tab-reports" tabindex="0" hidden>
+        <div class="section-head"><h2>Store reports</h2><button class="secondary" id="delivered-orders" type="button">View delivered orders</button></div>
+        <div class="report-grid">
+          <div class="report-card"><h3>Orders by status</h3><div id="status-report"></div></div>
+          <div class="report-card sales-card"><h3>Delivered sales by category</h3><div id="sales-report"></div></div>
+        </div>
+        <div class="stock-head"><h3>Low stock</h3><p class="meta">Books with five copies or fewer</p></div>
+        <div class="table-wrap"><table aria-label="Low-stock books"><thead><tr><th>Book</th><th>Category</th><th>Copies left</th></tr></thead><tbody id="stock-report"></tbody></table></div>
+      </section>
+
+      <section id="promos" role="tabpanel" aria-labelledby="tab-promos" tabindex="0" hidden>
+        <div class="section-head">
+          <h2>Promo Codes</h2>
+          <button id="add-promo" type="button" class="primary"><svg class="glyph" aria-hidden="true"><use href="#icon-plus"></use></svg>Add Promo Code</button>
+        </div>
+        <div class="table-wrap">
+          <table aria-label="Promo codes">
+            <thead><tr><th>Code</th><th>Discount %</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="promo-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="editor" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-btn" type="button" id="close-dialog" aria-label="Close dialog">×</button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

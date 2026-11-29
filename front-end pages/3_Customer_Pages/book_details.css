@@ -1,0 +1,349 @@
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+:root {
+  --bg: #F7F5EF;
+  --text: #293746;
+  --card: #E7E2D6;
+  --primary: #7C8D78;
+  --btn: #7C8D78;
+  --info: #ECE9E1;
+}
+
+
+
+
+body.dark {
+  --bg: #060810;
+  --text: #E8EDF5;
+  --card: #0C1018;
+  --primary: #7797C5;
+  --btn: #7797C5;
+  --info: #111827;
+}
+body.dark {
+  background-color: #060810 !important;
+}
+
+
+
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+
+
+header {
+  background: var(--card);
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 6px 20px;
+}
+
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--btn);
+  transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+
+
+.logo {
+  position: relative;
+  margin-right: auto;
+  flex: 1;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+
+  background: linear-gradient(90deg, #E76F51, #D9CDB8, #E76F51);
+  color: transparent;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  animation: shine 2.5s infinite linear;
+}
+
+.logo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 10%;
+  height: 2px;
+  background: var(--btn);
+  border-radius: 10px;
+}
+
+.nav-actions {
+  margin-left: auto;
+  display: flex;
+}
+
+
+
+@keyframes shine {
+  0% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.5);
+  }
+
+  100% {
+    filter: brightness(1);
+  }
+}
+
+
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.book-layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.book-img {
+  width: 260px;
+  border-radius: 10px;
+}
+
+.book-info {
+  flex: 1;
+}
+
+
+
+button {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border: none;
+  background: var(--btn);
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+
+.box {
+  margin-top: 15px;
+  padding: 15px;
+  background: var(--info);
+  border-radius: 10px;
+  border-left: 5px solid var(--primary);
+}
+
+
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background: var(--card);
+  margin-top: 20px;
+}
+
+
+/* Fake Rating */
+
+.fake-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.fake-stars {
+  color: #FFD700;
+  font-size: 21px;
+  letter-spacing: 2px;
+}
+
+.fake-rating .rating-number {
+  font-weight: 600;
+}
+
+.fake-rating small {
+  color: gray;
+  font-size: 12px;
+}
+
+
+/* User Rating */
+
+.rating-label {
+  margin-top: 15px;
+  font-weight: 500;
+}
+
+.stars {
+  margin: 5px 0;
+}
+
+.stars span {
+  cursor: pointer;
+  font-size: 28px;
+  color: #ccc;
+  transition: 0.2s;
+}
+
+.stars span:hover {
+  transform: scale(1.2);
+}
+
+#ratingText {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+
+/* Favorite Heart */
+
+.favorite-btn {
+  background: none;
+  border: none;
+  color: #E76F51;
+  font-size: 35px;
+  cursor: pointer;
+  padding: 0;
+  margin: 5px 0 15px;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.2);
+}
+
+.favorite-btn.active {
+  color: #E76F51;
+}
+
+
+/* Stars Animation */
+
+.stars span.active {
+  color: gold;
+}
+
+
+/* Dark Mode */
+
+body.dark .fake-rating small {
+  color: #ccc;
+}
+
+body.dark .stars span {
+  color: #AAB8CC;
+}
+
+body.dark .stars span.active {
+  color: gold;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .nav-links {
+    position: static;
+    transform: none;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .book-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .book-info {
+    width: 100%;
+  }
+
+  .book-img {
+    width: 220px;
+  }
+
+}
+
+/* Reader comments */
+.comments-section { margin-top: 28px; padding: 22px; background: var(--info); border: 1px solid var(--primary); border-radius: 14px; width: 100%; }
+.comments-section h2 { font-size: 1.35rem; margin-bottom: 6px; color: var(--text); }
+.comments-intro { color: var(--text); opacity: .75; margin-bottom: 16px; }
+.comment-form { display: grid; gap: 9px; }
+.comment-form label { font-weight: 600; font-size: .92rem; }
+.comment-form input, .comment-form textarea { width: 100%; border: 1px solid var(--primary); border-radius: 9px; padding: 10px 12px; background: var(--bg); color: var(--text); font: inherit; }
+.comment-form input:focus, .comment-form textarea:focus { outline: 2px solid color-mix(in srgb, var(--primary) 35%, transparent); border-color: var(--primary); }
+.comment-form textarea { resize: vertical; min-height: 90px; }
+.comment-form-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.comment-form-footer small { opacity:.7; }
+.comment-form-footer button { background:var(--btn); color:var(--bg); }
+.comments-list { display:grid; gap:12px; margin-top:20px; }
+.comment-card { padding:14px; border-radius:10px; background:var(--bg); border:1px solid color-mix(in srgb, var(--primary) 45%, transparent); overflow-wrap:anywhere; }
+.comment-head { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+.comment-head time { font-size:.78rem; opacity:.7; }
+.comment-card p { white-space:pre-wrap; line-height:1.6; }
+.delete-comment { margin-top:10px; padding:5px 10px; font-size:.8rem; background:transparent; color:var(--text); border:1px solid var(--primary); }
+.delete-comment:hover { background:var(--primary); color:var(--bg); }
+.no-comments { text-align:center; opacity:.7; padding:10px; }
+@media (max-width:768px) { .comments-section { padding:15px; } }

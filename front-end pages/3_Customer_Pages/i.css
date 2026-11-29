@@ -1,0 +1,4 @@
+/* Shared auth-page styling (missing stylesheet restored) */
+.auth-container,.container{color:var(--bn);}
+input,textarea,select{background:var(--card-bg);color:var(--card-text);border:1px solid var(--border);}
+input:focus,textarea:focus,select:focus{outline:2px solid color-mix(in srgb,var(--primary) 35%,transparent);}

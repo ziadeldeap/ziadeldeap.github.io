@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bik Book - Cart</title>
+    <link rel="stylesheet" href="booklist.css">
+    <link rel="stylesheet" href="checkout.css">
+    <link rel="stylesheet" href="theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<script id="theme-boot">if(localStorage.getItem("userTheme")==="on"){document.body.classList.add("dark");}</script>
+<header>
+    <nav class="navbar">
+        <div class="logo">Bik Book</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="profile.html">Profile</a>
+            <a href="category.html">Category</a>
+            <a href="checkout.html">Checkout</a>
+            <a href="wishlist.html">My Wishlist</a>
+            <a href="cart.html">Cart <span id="cart-nav-count" class="cart-count">0</span></a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+            <svg class="sun-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            </svg>
+            <svg class="moon-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+    </nav>
+</header>
+
+    <div class="checkout">
+        <h1>Checkout</h1>
+
+        <div class="check-info">
+
+            <div class="customer-info">
+                <h2>Customer Information</h2>
+
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter your name" required>
+
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email" required>
+
+                <label>Phone Number</label>
+                <input type="tel" placeholder="Enter your phone" required>
+
+
+                <h2>Shipping Address</h2>
+
+                <label>Country</label>
+                <input type="text" placeholder="Country">
+
+                <label>City</label>
+                <input type="text" placeholder="City">
+
+                <label>Street Address</label>
+                <input type="text" placeholder="Street Address">
+
+
+                <h2>Payment Methode</h2>
+
+                <label class="payment">
+                    <input type="radio" name="payment" value="Cash on Delivery" checked>
+                    Cash On Delivary
+                </label>
+
+                <label class="payment">
+                    <input type="radio" name="payment" value="credit card">
+                    Credit Card
+                </label>
+
+                <label class="payment">
+                    <input type="radio" name="payment" value="wallet">
+                    E-Wallet
+                </label>
+            </div>
+
+            <div class="summery">
+                <h2>Order Summary</h2>
+                <div id="order-items"></div>
+
+                <hr>
+                <div class="summery-row">
+                    <span>subtotal</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+
+                <!--promo code-->
+                <div class="promo-section">
+                    <label for="promo-code">Promo Code</label>
+
+                    <div class="promo-input">
+                        <input type="text" id="promo-code" placeholder="Enter Promo Code">
+                        <button type="button" onclick="applyPromoCode()">Apply</button>
+                    </div>
+                    <p id="promo-message"></p>
+                </div>
+
+                <div class="summery-row">
+                    <span>Shipping</span>
+                    <span id="shipping">Free</span>
+                </div>
+
+                <div class="summery-row">
+                    <span>Discount</span>
+                    <span id="discount">0.00 EGP</span>
+                </div>
+
+                <div class="summery-row summery-total">
+                    <span>Total</span>
+                    <span id="total">$0.00</span>
+                </div>
+
+                <button onclick="placeOrder()">Place Order</button>
+            </div>
+        </div>
+    </div>
+    <footer class="footer"><p>© 2026 Library Project</p></footer>
+<script src="./cart.js"></script>
+<script src="./checkout.js"></script>
+</body>

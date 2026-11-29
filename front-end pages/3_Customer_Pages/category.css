@@ -1,0 +1,322 @@
+/* ================= THEME COLORS ================= */
+:root {
+    /* LIGHT MODE - NAVY & SAND */
+    --nav-color: #D9CDB8;
+    --nav-el: #14243A;
+    --nav-el-line: #34465C;
+    --theme-btn: #E76F51;
+    --theme-hov: #C9573B;
+    --theme-line: #FFFFFF;
+    --search-pl: #14243A;
+    --search: rgba(20, 36, 58, 0.12);
+    --pr: #34465C;
+    --lab: #14243A;
+    --search-color: #14243A;
+    --back: #F3EBDD;
+    --foot: #14243A;
+    --foot-line: #D9CDB8;
+    --card-outline: #F3EBDD;
+    --logo-line: #C9573B;
+    --logo-gradient: linear-gradient(90deg, #E76F51, #D9CDB8, #E76F51);
+}
+
+.dark {
+    /* DARK MODE - MIDNIGHT BLACK & BLUE */
+    --nav-color: #0C1018;
+    --nav-el: #E8EDF5;
+    --nav-el-line: #5276A5;
+    --theme-btn: #7797C5;
+    --theme-hov: #5D7EAC;
+    --theme-line: #060810;
+    --search-pl: #E8EDF5;
+    --search: rgba(232, 237, 245, 0.10);
+    --pr: #AAB8CC;
+    --lab: #7797C5;
+    --search-color: #E8EDF5;
+    --back: #060810;
+    --foot: #E8EDF5;
+    --foot-line: #0C1018;
+    --card-outline: #060810;
+    --logo-line: #5D7EAC;
+    --logo-gradient: linear-gradient(90deg, #7797C5, #E8EDF5, #7797C5);
+}
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background-color: var(--nav-color);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    position: relative;
+    display: inline-block;
+    color: transparent;
+    width: fit-content;
+    background: var(--logo-gradient);
+    background-size: 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 200%;
+    }
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 3px;
+    background-color: var(--logo-line);
+}
+
+ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+ul li a {
+    position: relative;
+    text-decoration: none;
+    color: var(--nav-el);
+    font-size: 14px;
+    right: 100px;
+}
+
+ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--theme-btn);
+    transition: 0.3s;
+}
+
+ul li a:hover::after {
+    width: 100%;
+}
+
+.first {
+    width: 100%;
+    height: 600px;
+    background-image: url("r.jpg");
+    background-size: 500px 400px;
+    background-position: left;
+    background-attachment: scroll;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: left;
+    align-items: left;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--back);
+}
+
+.one {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.intro {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.head {
+    font-size: 6rem;
+    font-weight: 900;
+    color: var(--theme-btn);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.prag {
+    font-size: 1.2rem;
+    color: var(--pr);
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 20px auto 0 auto;
+    font-weight: 400;
+}
+
+.search {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    z-index: 3;
+}
+
+.search input {
+    padding: 12px 20px;
+    border: 1px solid var(--theme-btn);
+    border-radius: 25px;
+    background: var(--search);
+    color: var(--search-color);
+    backdrop-filter: blur(5px);
+    outline: none;
+}
+
+.search input::placeholder {
+    color: var(--search-pl);
+    opacity: 0.8;
+}
+
+.second {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 40px;
+    background: var(--back);
+}
+
+.card {
+    width: 100%;
+    height: 500px;
+    background-size: cover;
+    background-position: left;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s;
+    outline: 50px solid var(--card-outline);
+    outline-offset: -10px;
+}
+
+.a {
+    position: absolute;
+    bottom: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.a h3 {
+    color: var(--theme-btn);
+    margin-bottom: 8px;
+    transform: translateY(20px);
+    transition: 0.4s;
+    font-size: 60px;
+    font-weight: 500;
+}
+
+.a p {
+    color: white;
+    font-size: 16px;
+    transform: translateY(20px);
+    transition: 0.4s;
+    font-weight: 200;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.card:hover h3,
+.card:hover p {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.a1 {
+    background-image: url("7.jpg");
+}
+
+.a2 {
+    background-image: url("download.png");
+}
+
+.a3 {
+    background-image: url("f9de43eb6c240002a24796cf9b5407c3.jpg");
+}
+
+.a4 {
+    background-image: url("db26af83cf84d3cd811a508a137db454.jpg");
+}
+
+.a5 {
+    background-image: url("31855ac9e978e4af5848aa5ffe71b44e.jpg");
+}
+
+.a6 {
+    background-image: url("47caec721aae6d3e245c8de107a7ad2a.jpg");
+}
+
+.a7 {
+    background-image: url("f47904e6a640320293bb686c9e2bb54c.jpg");
+}
+
+.a8 {
+    background-image: url("0278593bda26e6f681e2e4a52c87a5a0.jpg");
+}
+
+footer {
+    width: 100%;
+    background-color: var(--foot-line);
+    color: var(--foot);
+    text-align: center;
+    border: 30px solid var(--back);
+    border-radius: 10px;
+}
+
+.tr {
+    width: 100%;
+    height: 500px;
+    background-size: cover;
+    background-position: left;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--back);
+    outline: 50px solid var(--back);
+    outline-offset: -10px;
+}
+
+.tir {
+    border: var(--back) solid 40px;
+    position: relative;
+    top: 0;
+    right: -300px;
+    width: 500px;
+    background-color: var(--back);
+}
+
+label svg {
+    fill: var(--lab);
+}

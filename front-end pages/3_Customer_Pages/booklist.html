@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bik Book - Books</title>
+    <link rel="stylesheet" href="booklist.css">
+    <link rel="stylesheet" href="theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+<script id="theme-boot">if(localStorage.getItem("userTheme")==="on"){document.body.classList.add("dark");}</script>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Bik Book</div>
+            <input type="text" id="searchInput" placeholder="Search for books...">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="profile.html">Profile</a>
+                <a href="category.html">Category</a>
+                <a href="checkout.html">Checkout</a>
+                <a href="wishlist.html">My Wishlist</a>
+                <a href="cart.html">Cart <span id="cart-nav-count" class="cart-count">0</span> </a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+                <svg class="sun-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                </svg>
+                <svg class="moon-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    
+    <main class="books-page">
+        <div class="page-header">
+            <h1 id="page-title">Explore Our Books</h1>
+            <p id="page-description">Discover books from different categories and find your next favorite read.</p>
+        </div>
+        <div class="view-buttons"><button onclick="setGrid()">Grid View</button><button onclick="setList()">List
+                View</button></div>
+        <div id="books-sections">
+            <section class="book-section" data-section="self development">
+                <div class="section-header">
+                    <div>
+                        <h2>Self Development</h2>
+                        <p>Books to inspire personal growth and improve yourself.</p>
+                    </div>
+                </div>
+                <div class="books-container grid">
+                    <article class="book-card" data-id="1" data-category="Self Development" tabindex="0" role="link"
+                        aria-label="View details for Alice in Wonderland" onclick="openBook(1)">
+                        <div class="book-image"><img src="images/book1.jpg.jpeg" alt="Alice in Wonderland book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Alice in Wonderland</h3>
+                            <p class="author">By Lewis Carroll</p>
+                            <p class="price">140 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.2</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="18" data-category="Self Development" tabindex="0" role="link"
+                        aria-label="View details for How to Win Friends and Influence People" onclick="openBook(18)">
+                        <div class="book-image"><img src="images/how_to_win_friends_enhanced.jpg"
+                                alt="How to Win Friends and Influence People book cover" loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>How to Win Friends and Influence People</h3>
+                            <p class="author">By Dale Carnegie</p>
+                            <p class="price">225 EGP</p>
+                            <div class="rating"><span class="stars">★★★★★</span><span class="rating-number">4.9</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="21" data-category="Self Development" tabindex="0" role="link"
+                        aria-label="View details for Letters from a Stoic" onclick="openBook(21)">
+                        <div class="book-image"><img src="images/letters from a sotic.jpg"
+                                alt="Letters from a Stoic book cover" loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Letters from a Stoic</h3>
+                            <p class="author">By Seneca</p>
+                            <p class="price">175 EGP</p>
+                            <div class="rating"><span class="stars">★★★★★</span><span class="rating-number">4.8</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="book-section" data-section="science">
+                <div class="section-header">
+                    <div>
+                        <h2>Science</h2>
+                        <p>Explore scientific ideas, discoveries, and the world around us.</p>
+                    </div>
+                </div>
+                <div class="books-container grid">
+                    <article class="book-card" data-id="2" data-category="Science" tabindex="0" role="link"
+                        aria-label="View details for Frankenstein" onclick="openBook(2)">
+                        <div class="book-image"><img src="images/book2.jpg.jpeg" alt="Frankenstein book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Frankenstein</h3>
+                            <p class="author">By Mary Shelley</p>
+                            <p class="price">200 EGP</p>
+                            <div class="rating"><span class="stars">★★★★★</span><span class="rating-number">4.8</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="15" data-category="Science" tabindex="0" role="link"
+                        aria-label="View details for Every Last Fish" onclick="openBook(15)">
+                        <div class="book-image"><img src="images/every last fish.avif" alt="Every Last Fish book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Every Last Fish</h3>
+                            <p class="author">By Author unavailable</p>
+                            <p class="price">270 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.2</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="25" data-category="Science" tabindex="0" role="link"
+                        aria-label="View details for Microbiology" onclick="openBook(25)">
+                        <div class="book-image"><img src="images/microbiology_enhanced.jpg"
+                                alt="Microbiology book cover" loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Microbiology</h3>
+                            <p class="author">By Author unavailable</p>
+                            <p class="price">360 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.4</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="book-section" data-section="fiction">
+                <div class="section-header">
+                    <div>
+                        <h2>Fiction</h2>
+                        <p>Immerse yourself in imaginative worlds and unforgettable stories.</p>
+                    </div>
+                </div>
+                <div class="books-container grid">
+                    <article class="book-card" data-id="3" data-category="Fiction" tabindex="0" role="link"
+                        aria-label="View details for Dracula" onclick="openBook(3)">
+                        <div class="book-image"><img src="images/book3.jpg.jpeg" alt="Dracula book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Dracula</h3>
+                            <p class="author">By Bram Stoker</p>
+                            <p class="price">220 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.4</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="12" data-category="Fiction" tabindex="0" role="link"
+                        aria-label="View details for Bad Influence" onclick="openBook(12)">
+                        <div class="book-image"><img src="images/bad influence.jpg" alt="Bad Influence book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Bad Influence</h3>
+                            <p class="author">By Author unavailable</p>
+                            <p class="price">260 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.1</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="14" data-category="Fiction" tabindex="0" role="link"
+                        aria-label="View details for Cosmic One: The Awakening Path" onclick="openBook(14)">
+                        <div class="book-image"><img src="images/Cosmic One_ The Awakening Path.png"
+                                alt="Cosmic One: The Awakening Path book cover" loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Cosmic One: The Awakening Path</h3>
+                            <p class="author">By Author unavailable</p>
+                            <p class="price">250 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.4</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="16" data-category="Fiction" tabindex="0" role="link"
+                        aria-label="View details for Green Eggs and Ham" onclick="openBook(16)">
+                        <div class="book-image"><img src="images/green eggs.jpg" alt="Green Eggs and Ham book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Green Eggs and Ham</h3>
+                            <p class="author">By Dr. Seuss</p>
+                            <p class="price">125 EGP</p>
+                            <div class="rating"><span class="stars">★★★★★</span><span class="rating-number">4.6</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="23" data-category="Fiction" tabindex="0" role="link"
+                        aria-label="View details for Lord of the Flies" onclick="openBook(23)">
+                        <div class="book-image"><img src="images/lord of the files.jpg"
+                                alt="Lord of the Flies book cover" loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Lord of the Flies</h3>
+                            <p class="author">By William Golding</p>
+                            <p class="price">180 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.5</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="book-section" data-section="medical">
+                <div class="section-header">
+                    <div>
+                        <h2>Medical</h2>
+                        <p>Books about health, medicine, and the human body.</p>
+                    </div>
+                </div>
+                <div class="books-container grid">
+                    <article class="book-card" data-id="4" data-category="Medical" tabindex="0" role="link"
+                        aria-label="View details for Sherlock Holmes" onclick="openBook(4)">
+                        <div class="book-image"><img src="images/book4.jpg.jpeg" alt="Sherlock Holmes book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Sherlock Holmes</h3>
+                            <p class="author">By Arthur Conan Doyle</p>
+                            <p class="price">240 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.1</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="10" data-category="Medical" tabindex="0" role="link"
+                        aria-label="View details for Anatomy and Physiology" onclick="openBook(10)">
+                        <div class="book-image"><img src="images/anatomy and physiology.webp"
+                                alt="Anatomy and Physiology book cover" loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Anatomy and Physiology</h3>
+                            <p class="author">By Author unavailable</p>
+                            <p class="price">390 EGP</p>
+                            <div class="rating"><span class="stars">★★★★★</span><span class="rating-number">4.7</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="book-section" data-section="tech">
+                <div class="section-header">
+                    <div>
+                        <h2>Tech</h2>
+                        <p>Discover technology, innovation, and the digital world.</p>
+                    </div>
+                </div>
+                <div class="books-container grid">
+                    <article class="book-card" data-id="5" data-category="Tech" tabindex="0" role="link"
+                        aria-label="View details for The Time Machine" onclick="openBook(5)">
+                        <div class="book-image"><img src="images/book5.jpg.jpeg" alt="The Time Machine book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>The Time Machine</h3>
+                            <p class="author">By H. G. Wells</p>
+                            <p class="price">190 EGP</p>
+                            <div class="rating"><span class="stars">★★★★★</span><span class="rating-number">4.7</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="11" data-category="Tech" tabindex="0" role="link"
+                        aria-label="View details for Atlas of AI" onclick="openBook(11)">
+                        <div class="book-image"><img src="images/atlas_of_ai_enhanced.jpg" alt="Atlas of AI book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Atlas of AI</h3>
+                            <p class="author">By Kate Crawford</p>
+                            <p class="price">300 EGP</p>
+                            <div class="rating"><span class="stars">★★★★★</span><span class="rating-number">4.6</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="book-section" data-section="psychology">
+                <div class="section-header">
+                    <div>
+                        <h2>Psychology</h2>
+                        <p>Explore the human mind, behavior, and emotions.</p>
+                    </div>
+                </div>
+                <div class="books-container grid">
+                    <article class="book-card" data-id="6" data-category="Psychology" tabindex="0" role="link"
+                        aria-label="View details for Treasure Island" onclick="openBook(6)">
+                        <div class="book-image"><img src="images/book6.jpg.jpeg" alt="Treasure Island book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Treasure Island</h3>
+                            <p class="author">By Robert Louis Stevenson</p>
+                            <p class="price">175 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.3</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="9" data-category="Psychology" tabindex="0" role="link"
+                        aria-label="View details for Anxiety Toolbox" onclick="openBook(9)">
+                        <div class="book-image"><img src="images/anxiety_toolbox_enhanced.jpg"
+                                alt="Anxiety Toolbox book cover" loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Anxiety Toolbox</h3>
+                            <p class="author">By Author unavailable</p>
+                            <p class="price">145 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.3</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="19" data-category="Psychology" tabindex="0" role="link"
+                        aria-label="View details for Influence: Psychology" onclick="openBook(19)">
+                        <div class="book-image"><img src="images/influence_psychology_enhanced.jpg"
+                                alt="Influence: Psychology book cover" loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Influence: Psychology</h3>
+                            <p class="author">By Robert B. Cialdini</p>
+                            <p class="price">290 EGP</p>
+                            <div class="rating"><span class="stars">★★★★★</span><span class="rating-number">4.7</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="book-section" data-section="business">
+                <div class="section-header">
+                    <div>
+                        <h2>Business</h2>
+                        <p>Learn about business, leadership, and entrepreneurship.</p>
+                    </div>
+                </div>
+                <div class="books-container grid">
+                    <article class="book-card" data-id="7" data-category="Business" tabindex="0" role="link"
+                        aria-label="View details for Pride and Prejudice" onclick="openBook(7)">
+                        <div class="book-image"><img src="images/book7.jpg.jpeg" alt="Pride and Prejudice book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Pride and Prejudice</h3>
+                            <p class="author">By Jane Austen</p>
+                            <p class="price">210 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.5</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="20" data-category="Business" tabindex="0" role="link"
+                        aria-label="View details for Leading Change" onclick="openBook(20)">
+                        <div class="book-image"><img src="images/leading_change_enhanced.jpg"
+                                alt="Leading Change book cover" loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Leading Change</h3>
+                            <p class="author">By John P. Kotter</p>
+                            <p class="price">275 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.5</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="24" data-category="Business" tabindex="0" role="link"
+                        aria-label="View details for Made to Stick" onclick="openBook(24)">
+                        <div class="book-image"><img src="images/made_to_stick_enhanced.jpg"
+                                alt="Made to Stick book cover" loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Made to Stick</h3>
+                            <p class="author">By Chip Heath and Dan Heath</p>
+                            <p class="price">310 EGP</p>
+                            <div class="rating"><span class="stars">★★★★★</span><span class="rating-number">4.6</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="book-section" data-section="history">
+                <div class="section-header">
+                    <div>
+                        <h2>History</h2>
+                        <p>Explore historical events, people, and stories from the past.</p>
+                    </div>
+                </div>
+                <div class="books-container grid">
+                    <article class="book-card" data-id="8" data-category="History" tabindex="0" role="link"
+                        aria-label="View details for War of the Worlds" onclick="openBook(8)">
+                        <div class="book-image"><img src="images/book8.jpg.jpeg" alt="War of the Worlds book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>War of the Worlds</h3>
+                            <p class="author">By H. G. Wells</p>
+                            <p class="price">200 EGP</p>
+                            <div class="rating"><span class="stars">★★★★★</span><span class="rating-number">4.9</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="13" data-category="History" tabindex="0" role="link"
+                        aria-label="View details for Bloodlands" onclick="openBook(13)">
+                        <div class="book-image"><img src="images/bloodlansds_enhanced.jpg" alt="Bloodlands book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Bloodlands</h3>
+                            <p class="author">By Timothy Snyder</p>
+                            <p class="price">335 EGP</p>
+                            <div class="rating"><span class="stars">★★★★★</span><span class="rating-number">4.8</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="17" data-category="History" tabindex="0" role="link"
+                        aria-label="View details for Hitler" onclick="openBook(17)">
+                        <div class="book-image"><img src="images/hitler_enhanced.jpg" alt="Hitler book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Hitler</h3>
+                            <p class="author">By Author unavailable</p>
+                            <p class="price">350 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.2</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                    <article class="book-card" data-id="22" data-category="History" tabindex="0" role="link"
+                        aria-label="View details for Liverpool" onclick="openBook(22)">
+                        <div class="book-image"><img src="images/liverpool_enhanced.jpg" alt="Liverpool book cover"
+                                loading="lazy"></div>
+                        <div class="book-info">
+                            <h3>Liverpool</h3>
+                            <p class="author">By Author unavailable</p>
+                            <p class="price">280 EGP</p>
+                            <div class="rating"><span class="stars">★★★★☆</span><span class="rating-number">4.3</span>
+                            </div>
+                            <button class="cart-btn" onclick="addToCart(event, this)">Add to Cart</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+        <p id="no-results" class="no-results">No books found.</p>
+    </main>
+    <footer class="footer">
+        <p>© 2026 Library Project</p>
+    </footer>
+    <script src="booklist.js"></script>
+    <script src="cart.js"></script>
+</body>
+
+</html>

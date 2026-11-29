@@ -1,0 +1,227 @@
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+:root {
+   --nav: #D9CDB8;
+   --back: #F3EBDD;
+   --bn: #14243A;
+   --bd: white;
+   --primary: #E76F51;
+   --primary-hover: #C9573B;
+   --card-bg: white;
+   --card-text: #14243A;
+   --muted: #AAB8CC;
+   --star: #F4A62A;
+   --shadow: 0 4px 12px rgba(0, 0, 0, .08);
+}
+
+.dark {
+   --nav: #0C1018;
+   --back: #060810;
+   --bn: rgb(233, 227, 227);
+   --bd: #AAB8CC;
+   --card-bg: #111827;
+   --card-text: #E8EDF5;
+   --muted: #AAB8CC;
+   --shadow: 0 4px 15px rgba(0, 0, 0, .3);
+}
+
+body.dark {
+   background-color: #060810 !important;
+}
+
+body {
+   padding-top: 80px;
+   font-family: 'Poppins', 'Segoe UI', sans-serif;
+   background: var(--back);
+   color: var(--bn);
+   transition: .3s;
+   min-height: 100vh;
+}
+
+/* Navbar: preserve the original BikBook styling */
+.navbar {
+   position: fixed;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 12px 8%;
+   background: var(--nav);
+   width: 100%;
+   top: 0;
+   z-index: 100;
+   box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+   flex-wrap: wrap;
+   gap: 10px;
+}
+
+.logo {
+   position: relative;
+   flex: 1;
+   font-size: 28px;
+   font-weight: 900;
+   letter-spacing: 3px;
+   background: linear-gradient(90deg, #E76F51, #D9CDB8, #E76F51);
+   color: transparent;
+   -webkit-background-clip: text;
+   background-clip: text;
+   animation: shine 2.5s infinite linear;
+}
+
+.logo::after {
+   content: "";
+   position: absolute;
+   left: 0;
+   bottom: -5px;
+   width: 140px;
+   height: 3px;
+   background: #C9573B;
+   border-radius: 10px;
+}
+
+@keyframes shine {
+   0% {
+      filter: brightness(1)
+   }
+
+   50% {
+      filter: brightness(1.5)
+   }
+
+   100% {
+      filter: brightness(1)
+   }
+}
+
+.nav-links a {
+   margin: 0 12px;
+   text-decoration: none;
+   color: #34465C;
+   font-size: 15px;
+   font-weight: 500;
+   transition: .3s;
+}
+
+.dark .nav-links a {
+   color: #E8EDF5;
+}
+
+.nav-links a:hover {
+   color: #E76F51;
+}
+
+.container {
+    padding: 40px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-info {
+    background: #E8DFD0;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    border: 1px solid #f0f0f0;
+}
+
+.contact-box {
+    background: #E8DFD0;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    width: 100%;
+    max-width: 500px;
+}
+
+.contact-box h2 {
+    color: #E76F51;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #E8EDF5;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: #E76F51;
+    outline: none;
+}
+
+.send-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #E76F51, #C9573B);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.send-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(231, 111, 81, 0.3);
+}
+
+:root {
+    --card: #E8DFD0;
+}
+
+footer {
+    text-align: center;
+    padding: 12px;
+    background: var(--card);
+    margin-top: 20px;
+    color: #34465C;
+}
+
+body.dark {
+    --card: #060810;
+    background: #060810;
+    color: #f1f1f1;
+}
+
+body.dark header {
+    background: #060810;
+}
+
+body.dark .contact-info,
+body.dark .contact-box {
+    background: #060810;
+    border-color: #14243A;
+}
+
+body.dark .nav-links a {
+    color: #E8EDF5;
+}

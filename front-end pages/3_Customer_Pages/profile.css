@@ -1,0 +1,102 @@
+:root {
+  --bg: #F3EBDD;
+  --text: #14243A;
+  --card: #D9CDB8;
+  --primary: #E76F51;
+}
+
+body.dark {
+  --bg: #060810;
+  --text: #FFFFFF;
+  --card: #34465C;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: var(--card);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  background: linear-gradient(90deg, #E76F51, #D9CDB8, #E76F51);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 3s linear infinite;
+  border-bottom: 2px solid #E76F51;
+  padding-bottom: 5px;
+  width: max-content;
+}
+
+@keyframes shine {
+  from { background-position: 0% center; }
+  to { background-position: 200% center; }
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: 0.3s;
+  transform: translateX(-50%);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+
+.container {
+  flex: 1;
+  text-align: center;
+  margin-top: 50px;
+}
+
+#avatar {
+  width: 100px;
+  border-radius: 50%;
+  margin: 15px 0;
+  border: 3px solid var(--primary);
+}
+
+.footer {
+  text-align: center;
+  padding: 10px;
+  background: var(--card);
+}
