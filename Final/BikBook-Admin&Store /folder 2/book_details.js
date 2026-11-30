@@ -164,25 +164,31 @@ let books = [
 ];
 
 
-// Get Selected Book
+const requested = new URLSearchParams(location.search).get("id") || 1;
+const bookID = BikBook.canonicalID(requested);
+const detailID = BikBook.classicID(bookID);
+const extras = books.find(entry => entry.id === detailID);
+const book = {...extras, id:detailID};
 
-let params = new URLSearchParams(window.location.search);
-
-let id = params.get("id") || 1;
-
-let book = books.find(b => b.id == id);
-
-
-// Display Book Information
-
-document.getElementById("title").innerText = book.title;
-
-document.getElementById("author").innerText = book.author;
-
-document.getElementById("desc").innerText = book.desc;
-
-document.getElementById("img").src = book.img;
-
+function renderDetails() {
+  const state = BikBook.read();
+  const record = state.books.find(row => row.bookID === bookID);
+  const main = document.querySelector("main");
+  const missing = document.getElementById("book-unavailable");
+  main.hidden = !record;
+  missing.hidden = Boolean(record);
+  if (!record) return;
+  Object.assign(book, {title:record.title, author:record.author, price:record.price, img:BikBook.image(record)});
+  document.getElementById("title").textContent = book.title;
+  document.getElementById("author").textContent = book.author;
+  const category = state.categories.find(row => row.categoryID === record.categoryID)?.categoryName;
+  document.getElementById("desc").textContent = [extras?.desc, category, record.price + " EGP",
+    record.stockQty ? record.stockQty + " in stock" : "Out of stock"].filter(Boolean).join(" · ");
+  document.getElementById("img").src = book.img;
+  updateFavoriteButton();
+}
+BikBook.onChange(renderDetails);
+renderDetails();
 
 // Display Fake Rating
 
@@ -210,12 +216,12 @@ function displayFakeRating() {
 
 }
 
-displayFakeRating();
+if (extras) displayFakeRating();
 
 
 // Display About Book and Author
 
-document.getElementById("content").innerHTML += `
+if (extras) document.getElementById("content").innerHTML += `
 
     <section class="box">
 
@@ -239,7 +245,7 @@ document.getElementById("content").innerHTML += `
 
 // Publisher Location
 
-document.getElementById("content").innerHTML += `
+if (extras) document.getElementById("content").innerHTML += `
 
     <section class="box">
 
@@ -408,69 +414,24 @@ stars.forEach(star => {
 // Favorite Heart
 
 
-function toggleFavorite() {
-
-    let favs = JSON.parse(
-        localStorage.getItem("bikBookWishlist") || "[]"
-    );
-
-    let existingIndex = favs.findIndex(
-        item => item.id == book.id
-    );
-
-    if (existingIndex !== -1) {
-
-        favs.splice(existingIndex, 1);
-
-    } else {
-
-        favs.push({
-    id: book.id,
-    title: book.title,
-    author: book.author,
-    image: book.img,
-    price: book.price || 0,
-    rating: currentRating || 0
-});
-    }
-
-    localStorage.setItem(
-        "bikBookWishlist",
-        JSON.stringify(favs)
-    );
-
-    updateFavoriteButton();
-
+async function toggleFavorite() {
+  try {
+    await BikBook.update(state => {
+      if (!state.books.some(row => row.bookID === bookID)) throw new Error("This book is no longer available.");
+      if (state.wishlist.includes(bookID)) state.wishlist = state.wishlist.filter(id => id !== bookID);
+      else state.wishlist.push(bookID);
+    });
+  } catch (error) { alert(error.message); }
 }
-
-
 function updateFavoriteButton() {
-
-    let favs = JSON.parse(
-        localStorage.getItem("bikBookWishlist") || "[]"
-    );
-
-    let isFavorite = favs.some(
-        item => item.id == book.id
-    );
-
-    const btn = document.getElementById("favoriteBtn");
-
-    if (isFavorite) {
-
-        btn.innerText = "♥";
-        btn.classList.add("active");
-
-    } else {
-
-        btn.innerText = "♡";
-        btn.classList.remove("active");
-
-    }
-
+  const saved = BikBook.read().wishlist.includes(bookID);
+  const button = document.getElementById("favoriteBtn");
+  button.textContent = saved ? "♥" : "♡";
+  button.classList.toggle("active", saved);
+  button.setAttribute("aria-pressed", String(saved));
 }
 
-
+document.getElementById("versions").hidden = !extras;
 
 // Theme Toggle
 

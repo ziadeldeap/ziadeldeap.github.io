@@ -1,24 +1,5 @@
-/* =========================
-   CART STORAGE
-========================= */
-
-const CART_KEY = "bikBookCart";
-
-/* Get cart from Local Storage */
-
 function getCart() {
-    return JSON.parse(
-        localStorage.getItem(CART_KEY) || "[]"
-    );
-}
-
-/* Save cart to Local Storage */
-
-function saveCart(cart) {
-    localStorage.setItem(
-        CART_KEY,
-        JSON.stringify(cart)
-    );
+    return BikBook.lines(BikBook.read());
 }
 
 /* =========================
@@ -35,31 +16,20 @@ function toggleTheme() {
 ========================= */
 
 function openBook(bookId) {
-    window.location.href = `BookDetails.html?id=${bookId}`;
+    window.location.href = `BookDetails.html?id=${encodeURIComponent(bookId)}`;
 }
 
 /* =========================
    REMOVE BOOK
 ========================= */
 
-function removeFromCart(bookId, event) {
-
-    // Prevent the card from opening Book Details
+async function removeFromCart(bookId, event) {
     event.stopPropagation();
-
-    // Get current cart
-    const cart = getCart();
-
-    // Remove selected book
-    const updatedCart = cart.filter(book => {
-        return String(book.id) !== String(bookId);
-    });
-
-    // Save the updated cart
-    saveCart(updatedCart);
-
-    // Refresh the cart display
-    renderCart();
+    try {
+        await BikBook.update(state => {
+            state.cart = state.cart.filter(line => line.id !== bookId);
+        });
+    } catch (error) { alert(error.message); }
 }
 
 /* =========================
@@ -101,7 +71,9 @@ function renderCart() {
     if (navCount) {
         navCount.textContent = totalQuantity;
     }
-if (!container) return;
+
+    if (!container) return;
+
     /* =========================
        EMPTY CART
     ========================= */
@@ -264,7 +236,7 @@ if (!container) return;
         // Keyboard navigation
         card.addEventListener("keydown", function (event) {
 
-            if (event.key === "Enter") {
+            if (event.key === "Enter" && event.target === this) {
                 openBook(this.dataset.bookId);
             }
 
@@ -325,3 +297,4 @@ window.addEventListener("DOMContentLoaded", function () {
     renderCart();
 
 });
+BikBook.onChange(renderCart);

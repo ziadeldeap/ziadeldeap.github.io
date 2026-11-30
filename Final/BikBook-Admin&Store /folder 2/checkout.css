@@ -152,43 +152,28 @@ body {
 .summery button:hover {
     background: var(--primary-hover);
 }
-/* Promo Code Section */
 
-.promo-section {
-    margin: 20px 0;
-}
-
-.promo-section label {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.promo-input {
+.promo-controls {
     display: flex;
     gap: 8px;
+    margin-top: 6px;
 }
-
-.promo-input input {
+.promo-controls input {
     flex: 1;
     min-width: 0;
-    padding: 11px;
-    border: 1px solid #e5caca;
+    padding: 10px;
+    border: 1px solid var(--border);
     border-radius: 7px;
-    outline: none;
+    font: inherit;
 }
-
-.promo-input button {
+.promo-controls button {
     width: auto;
-    padding: 11px 18px;
     margin: 0;
+    padding: 8px 16px;
 }
-
-#promo-message {
-    font-size: 13px;
-    margin-top: 8px;
-}
+#promo-message:not(:empty) { margin-top: 6px; font-size: .875rem; }
+#promo-message[data-state="invalid"] { color: #963d2a; }
+body.dark #promo-message[data-state="invalid"] { color: #ffb4a1; }
 
 .footer p {
    margin: 0;

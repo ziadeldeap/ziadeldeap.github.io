@@ -1,0 +1,17 @@
+:root {
+  --bg: white;   /*back ground light theme*/
+  --text: #444;  /*text*/
+  --card: #f9c6c6;   /*nave bar light theme*/
+  --primary: #797285;
+  --btn: #FF6A6A;    /*theme button*/
+  --info: #f1dada;
+}
+
+body.dark {
+  --bg: #000030;     /*nav bar dark theme*/
+  --text: #fff;   /*text*/
+  --card: #00001e;/*back ground dark theme*/
+  --primary: #FFD58D;
+  --btn: #FF6868;   /*theme button*/
+  --info: #444;
+}

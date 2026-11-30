@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="profile.css">
     <link rel="stylesheet" href="theme.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../BikBook/store.js"></script>
 </head>
 <body>
 <script id="theme-boot">if(localStorage.getItem("userTheme")==="on"){document.body.classList.add("dark");}</script>
@@ -45,6 +46,10 @@
   <p><strong>Name:</strong> <span id="userName"></span></p>
   <p><strong>Email:</strong> <span id="userEmail"></span></p>
 
+  <section id="my-orders" hidden>
+    <h2>My Orders</h2>
+    <ul id="my-order-list"></ul>
+  </section>
 </main>
 
 <footer class="footer">
@@ -53,5 +58,6 @@
 
 <script src="data.js"></script>
 <script src="cart.js"></script>
+<script src="profile-orders.js"></script>
 </body>
 </html>
